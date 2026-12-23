@@ -1,6 +1,6 @@
 # HANDOFF.md — Estado Atual do BOOKMAN ZERO
 
-- **Última atualização:** 2026-12-22
+- **Última atualização:** 2026-12-23
 - **Fase atual:** Etapa 1 — Definição da Arquitetura Base e Esqueleto do Firmware
 - **Consenso ChatGPT + Gemini:** [ ] Pendente | [ ] Aprovado
 
@@ -13,18 +13,33 @@
 - **Framework:** ESP-IDF / FreeRTOS.
 
 ## Tarefa Atual (TAREFA 01)
-**Objetivo:** Fechar o mapa inicial de pinos (`HARDWARE_SPEC.md`) sem conflito de barramentos + criar o esqueleto base do projeto ESP-IDF (`app_main`, estrutura de pastas `components/` e driver inicial do MCP23017 para leitura da matriz 8×6 com debounce).
+**Objetivo:** Validar o mapa inicial de pinos documentado em `HARDWARE_SPEC.md` e, após aprovação, criar o esqueleto base ESP-IDF (`app_main`, estrutura `components/` e driver inicial do MCP23017 para a matriz 8×6 com debounce).
+
+### Estado da proposta arquitetural
+- [x] Proposta preliminar de mapa GPIO e separação I2C/SPI documentada em `HARDWARE_SPEC.md`.
+- [x] DEC-002 registrada como proposta, sem status de aprovação.
+- [ ] Revisão crítica do Gemini.
+- [ ] Aprovação explícita do proprietário.
+- [ ] Conferência do esquemático/revisão exata da Waveshare ESP32-S3-Pico.
+- [ ] Confirmação do modo e módulo PN532.
+- [ ] Escolha e medição do display, incluindo FPC/conector/altura.
+- [ ] Mapeamento elétrico da membrana e teste de diodos/ghosting/rollover.
+- [ ] Definição do carregador, power path e reguladores para LiPo 1S.
 
 ### Critério de Pronto (DoD)
-- [ ] Todos os GPIOs alocados sem conflito de boot/strapping do ESP32-S3.
-- [ ] Barramento I2C (MCP23017 / PN532 se I2C) e SPI (CC1101 / Display / SD) documentados com pull-ups e CS separados.
-- [ ] Estrutura base compilando sem erros (`idf.py build`).
+- [ ] Todos os GPIOs validados contra esquemático, boot/strapping, USB, PSRAM e periféricos onboard.
+- [ ] Barramentos I2C e SPI validados, com níveis lógicos, pull-ups e CS separados.
+- [ ] Estrutura base ESP-IDF implementada e compilando sem erros (`idf.py build`).
+- [ ] Driver MCP23017 e debounce implementados e testados com a membrana real.
 
-## Pendências / Dúvidas Abertas
-- Confirmar se o PN532 vai operar em I2C ou SPI.
-- Confirmar escolha final do display (OLED 256×64 vs TFT) antes de travar a PCB.
+## Pendências / Riscos
+- PN532 ainda sem interface definida; I2C está condicionado ao módulo adquirido.
+- Display OLED 256×64 vs TFT permanece em aberto.
+- O limite mecânico de 5 mm precisa ser verificado com componentes, conectores e fixação reais.
+- A entrada de 3,7–6 V indicada para a placa não cobre toda a faixa de uma LiPo 1S; não conectar a célula diretamente sem solução de alimentação validada.
+- Pinagem proposta ainda não foi confirmada no esquemático; não fabricar PCB com base apenas nesta versão.
 
-## Última Atualização (preencher após cada IA)
-- **Quem mexeu:** —
-- **O que foi feito:** —
-- **Próximo passo:** Enviar este arquivo + HARDWARE_SPEC.md para o ChatGPT propor a Tarefa 01.
+## Última Atualização
+- **Quem mexeu:** ChatGPT — proposta documental.
+- **O que foi feito:** Documentados mapa preliminar de GPIO, barramentos, tarefas FreeRTOS, estrutura sugerida e riscos de alimentação/mecânica. Nenhum firmware, esqueleto ESP-IDF ou driver foi criado; nenhum build foi executado.
+- **Próximo passo:** Enviar `HARDWARE_SPEC.md` e `DECISIONS.md` ao Gemini para revisão crítica. Após correções e aprovação explícita do proprietário, atualizar o handoff e autorizar Claude a implementar o escopo aprovado.
